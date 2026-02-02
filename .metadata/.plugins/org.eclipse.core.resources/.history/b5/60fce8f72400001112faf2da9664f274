@@ -1,0 +1,43 @@
+package com.example.demo.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.demo.entity.Student;
+import com.example.demo.repository.StudentRepository;
+
+@Controller
+public class StudentUIController {
+
+    @Autowired
+    StudentRepository repo;
+
+    // Show students page
+    @GetMapping("/ui/students")
+    public String showStudents(Model model) {
+        model.addAttribute("students", repo.findAll());
+        return "students"; // loads students.html
+    }
+
+    // Add student from form
+    @PostMapping("/student/add-ui")
+    public String addStudentUI(@RequestParam String name, @RequestParam int percentage) {
+        Student s = new Student();
+        s.setName(name);
+        s.setPercentage(percentage);
+        repo.save(s);
+        return "redirect:/ui/students";
+    }
+
+    // Delete student from UI
+    @GetMapping("/student/delete-ui/{id}")
+    public String deleteStudentUI(@PathVariable int id) {
+        repo.deleteById(id);
+        return "redirect:/ui/students";
+    }
+}

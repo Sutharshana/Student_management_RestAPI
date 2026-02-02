@@ -1,0 +1,7 @@
+spring.datasource.url=jdbc:mySql://localhost:3306/student_db
+spring.datasource.name=root
+spring.datasource.password=ZxShana@#8832
+
+spring.jpa.hibernate.ddl-auto=create
+spring.jpa.show-sql=true
+
